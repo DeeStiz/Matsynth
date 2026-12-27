@@ -1,9 +1,9 @@
 //! A ridge blocks skylight and low sun, and shifts the visible ground behind it.
-use matsynth::field::Field;
-use matsynth::material::Material;
-use matsynth::micromesh::{self, Options};
-use matsynth::relief_proof::{render, Shot};
-use matsynth::stack;
+use mapsynth::field::Field;
+use mapsynth::material::Material;
+use mapsynth::micromesh::{self, Options};
+use mapsynth::relief_proof::{render, Shot};
+use mapsynth::stack;
 
 fn tile(height: Field) -> Material {
     let n = height.n;

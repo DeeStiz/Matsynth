@@ -159,7 +159,7 @@ fn sun_time_map_matches_shadow_rays() {
 fn weathering_respects_shade_runoff_and_worn_edges() {
     let scene = Scene::new(vec![mesh::ground(2.0, 2)]);
     let mut t = object::terms(&scene, 0, &TermParams { n: 8, rays: 8, thick_rays: 4, ..Default::default() });
-    let surf = object::Surface::new(&matsynth::presets::get("rock_wall_08").unwrap().grow(64));
+    let surf = object::Surface::new(&mapsynth::presets::get("rock_wall_08").unwrap().grow(64));
     let rock = object::Weathering::rock(7);
     t.sun.fill(1.0);
     t.flow.fill(0.0);
@@ -192,7 +192,7 @@ fn bounce_samples_the_occluder_and_ignores_its_back_face() {
     for p in &mut ceiling.pos {
         p.y = 1.0;
     }
-    let surf = object::Surface::new(&matsynth::presets::get("park_dirt").unwrap().grow(64));
+    let surf = object::Surface::new(&mapsynth::presets::get("park_dirt").unwrap().grow(64));
     let paint = v3(0.25, 0.5, 0.75);
     for facing in [false, true] {
         if facing {

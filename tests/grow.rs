@@ -46,7 +46,7 @@ fn materials_and_presets_tile_across_y() {
 
 #[test]
 fn flora_and_live_surfaces_upload_the_same_layers() {
-    use matsynth::{events::{Rect, Surface}, flora_layers, ground::Top};
+    use mapsynth::{events::{Rect, Surface}, flora_layers, ground::Top};
 
     let n = 64;
     let tile = Rect { x: 0, y: 0, w: n, h: n };
@@ -64,7 +64,7 @@ fn flora_and_live_surfaces_upload_the_same_layers() {
 
 #[test]
 fn reference_light_uses_gl_normals_and_roughness() {
-    use matsynth::{ab::Layers, field::Field};
+    use mapsynth::{ab::Layers, field::Field};
 
     // The A/B sun comes from the upper left. The last pair faces the
     // halfway vector between that sun and the camera, catching its highlight.

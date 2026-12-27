@@ -164,7 +164,7 @@ fn grass_recovers_and_water_dries() {
 }
 
 fn bare_soil(n: usize) -> Surface {
-    use matsynth::{field::Field, ground::Top, material::Material};
+    use mapsynth::{field::Field, ground::Top, material::Material};
 
     let base = Material {
         n,
@@ -206,7 +206,7 @@ fn corner_uploads_match_a_full_bake() {
         assert_eq!((color.len(), normal.len(), height.len()), (4 * r.area(), 4 * r.area(), r.area()));
         for (j, &h) in height.iter().enumerate() {
             let i = (r.y + j / r.w) * n + r.x + j % r.w;
-            let [red, green, blue] = full.albedo()[i].map(matsynth::material::to_srgb).map(byte);
+            let [red, green, blue] = full.albedo()[i].map(mapsynth::material::to_srgb).map(byte);
             let [x, y, z] = normals[i].map(|v| byte(v * 0.5 + 0.5));
             assert_eq!(&color[4 * j..4 * j + 4], &[red, green, blue, byte(full.rough()[i])]);
             assert_eq!(&normal[4 * j..4 * j + 4], &[x, y, z, 255]);

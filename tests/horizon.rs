@@ -1,6 +1,6 @@
 //! Analytic visibility and wrapped updates for the CPU horizon map.
-use matsynth::field::Field;
-use matsynth::horizon::{Horizon, Sun, bake, ball_blocks, rebake, traced};
+use mapsynth::field::Field;
+use mapsynth::horizon::{Horizon, Sun, bake, ball_blocks, rebake, traced};
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_8, TAU};
 
 #[test]
